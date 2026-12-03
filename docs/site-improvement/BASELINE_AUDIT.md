@@ -84,7 +84,7 @@ The older deployment is the design the owner wants preserved. Its `heroCopy`/`di
 
 **Correction executed (2026-11-22):** with the owner's explicit approval, `www.bageltech.net` and `bageltech.net` were re-aliased from `dpl_Fdxa9u9XGmTaRhqevUcDEVuLurAK` to `dpl_3tWEx7iXM76N1yrVicvznAqTdyqU`, a READY build of reviewed PR #15 head `6c2df56734c638180525e344e9264102b7307677`. PR #15 was subsequently merged into `main` as `0373fd8b0875db9d5f41102a0ec91c05793c865d`. Public verification passed 29/29 checks on `www.bageltech.net`; the apex redirects to `www` and serves the same build. No redirect, cache purge or code change was used to mask the stale alias.
 
-**Residual risk:** the public domain now serves a preview-target deployment whose `gitSource.sha` matches the merged PR head, rather than a separately promoted production-target deployment. Owner approval is still required for a durable promotion/release.
+**Residual risk:** after the later PR #21 update described below, the public domain serves a production-target Vercel deployment whose source SHA is the PR #21 merge commit, rather than a separately approved durable promotion/release. Owner approval is still required for that promotion or any release announcement.
 
 ---
 
@@ -109,7 +109,7 @@ After the alias correction, anonymous public requests were re-run against `https
 
 | Path | Status | Note |
 | --- | --- | --- |
-| `/` | 200 | HTML carries `dpl_3tWEx7iXM76N1yrVicvznAqTdyqU`; `heroCopy`, `diagramWrap`, `triptych`, `productsStrip`, `cardsGrid`; registry products; absolute title; no misleading links. |
+| `/` | 200 | HTML carried `dpl_3tWEx7iXM76N1yrVicvznAqTdyqU`; `heroCopy`, `diagramWrap`, `triptych`, `productsStrip`, `cardsGrid`; registry products; absolute title; no misleading links. |
 | `/sitemap.xml` | 200 | Canonical article present; legal/dashboard URLs excluded. |
 | `/robots.txt` | 200 | Sitemap reference and exact `/dashboard` disallow present. |
 | `/insights/confidence-is-not-governance` | 200 | Absolute canonical to `https://www.bageltech.net/insights/...`. |
@@ -118,6 +118,19 @@ After the alias correction, anonymous public requests were re-run against `https
 | `https://bageltech.net/` | 308 → 200 | Redirects to `www`, which serves the same new deployment. |
 
 **Result: 29/29 checks passed on `www.bageltech.net`.** A Vercel deployment-metadata API still listed the old aliases, apparently cached; anonymous public HTTP responses and the HTML deployment marker are treated as authoritative.
+
+### PR #21 public deployment update (2026-11-22)
+
+After the owner authorized "merge and deployment" on 2026-11-22, PR #21 was merged as `fec7bce1a6dc43d8b3c6770e47eec2e2049013a6` and both public hosts were re-aliased to the READY production-target deployment `dpl_6MT5bH4YVKB1xcF6kYpiaJCDBBcx`, whose source SHA is the merge commit. The apex alias retained its 308 redirect to `www`; no DNS was changed. The known-good prior alias target remains `dpl_3tWEx7iXM76N1yrVicvznAqTdyqU`.
+
+| Host / path | Result | Note |
+| --- | --- | --- |
+| `https://www.bageltech.net/` | 200 | Marker `dpl_6MT5bH4YVKB1xcF6kYpiaJCDBBcx`; deployed design signatures, registry products and canonical metadata intact. |
+| `https://bageltech.net/` | 308 → 200 | Apex canonicalizes to `www`, which serves the same deployment. |
+| `/insights/confidence-is-not-governance` | 200 | Canonical article contains the `insightsArticle` class; linked CSS contains the scoped `.insightsArticle` and `.insightsArticle .articleBody` rules. |
+| `/sitemap.xml`, `/robots.txt`, `/privacy`, `/repository` | 200 / 200 / 200 / 308 | Sitemap, robots, noindex legal placeholder and legacy redirect behavior retained. |
+
+**Result: 31/31 checks passed on each host.** Vercel alias metadata and anonymous public HTTP responses agree on the current deployment ID. This remains a production-target deployment, not a separately approved durable promotion or public release.
 
 ---
 
