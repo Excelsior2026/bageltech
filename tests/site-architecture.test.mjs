@@ -246,16 +246,32 @@ test("implements the shared brand family system", () => {
     assert.match(tokens, new RegExp(value), `brand token ${value} should be exported`);
   });
 
-  // The live design uses the shared brand SVG assets directly; BrandMark
-  // remains available for the rest of the site.
+  // The hero expresses shared purpose rather than duplicating the workstream panels.
   const homepage = read("src/app/page.tsx");
-  for (const asset of [
-    "/brand/bageltech/icon.svg",
-    "/brand/bdb-labs/icon.svg",
-    "/brand/bpv/icon.svg",
-  ]) {
-    assert.ok(homepage.includes(asset), `homepage should use the shared ${asset} asset`);
+  const figureStart = homepage.indexOf("<figure className={styles.diagramWrap}");
+  const figureEnd = homepage.indexOf("</figure>", figureStart);
+  assert.ok(figureStart >= 0 && figureEnd > figureStart, "homepage must contain a complete purpose figure");
+  const figure = homepage.slice(figureStart, figureEnd);
+  assert.match(figure, /Shared purpose/);
+  assert.match(figure, /Turning\s+understanding\s+into\s+<em>capability\.<\/em>/);
+  assert.match(figure, /Intelligence in motion\./);
+  assert.match(figure, /Research informs what we build/);
+  assert.equal((figure.match(/<ellipse /g) || []).length, 3);
+  // Circle centers share their ellipse's rotation around the purpose disc.
+  // With matching viewBox/CSS aspect ratios, even the 54% mobile disc
+  // has radius 145.8 viewBox units. Every full dot must remain outside it.
+  const nodes = [...figure.matchAll(/<circle cx="([\d.]+)" cy="([\d.]+)" r="([\d.]+)"\s*\/>/g)];
+  assert.equal(nodes.length, 3, "three orbit nodes must be present");
+  for (const [, cx, cy, radius] of nodes) {
+    assert.ok(Math.hypot(Number(cx) - 270, Number(cy) - 170) - Number(radius) > 145.8,
+      "orbit nodes must not be hidden by the mobile purpose disc");
   }
+  assert.match(figure, /aria-hidden="true" focusable="false"/);
+  assert.doesNotMatch(figure, /markerEnd|markerStart|<marker|<img|BDB Labs|Bagelle Parris Vargas/);
+  assert.doesNotMatch(homepage, /styles\.panelIcon|styles\.logoPos/);
+  const homeCss = read("src/app/home.module.css");
+  assert.match(homeCss, /aspect-ratio:\s*540 \/ 340/);
+  assert.match(homeCss, /@media \(max-width: 480px\)/);
 
   const header = read("src/components/Header.tsx");
   assert.match(

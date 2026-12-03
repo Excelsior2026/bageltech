@@ -47,49 +47,89 @@
   line-height: 1.65;
 }
 
-/* Diagram */
-.diagramWrap { position: relative; width: 100%; min-height: 280px; display: flex; align-items: center; justify-content: center; }
-.diagramSvg {
+/* Editorial orbit: decorative paths scale together; text remains live HTML. */
+.diagramWrap {
+  min-width: 0;
+  width: 100%;
+  margin: 0;
+  display: grid;
+  justify-items: center;
+  container-type: inline-size;
+}
+.diagramInner {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  max-width: 37rem;
+  aspect-ratio: 540 / 340;
+  display: grid;
+  place-items: center;
+}
+.orbitArt {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   pointer-events: none;
 }
-.diagramInner {
+.diagramPurpose {
   position: relative;
-  width: 100%;
-  height: 280px;
-}
-.logoPos {
-  position: absolute;
+  z-index: 1;
+  width: 48%;
+  aspect-ratio: 1;
+  border: 1px solid #B9A98B;
+  border-radius: 50%;
+  background: #FFFEF7;
   display: flex;
   flex-direction: column;
+  justify-content: center;
   align-items: center;
   text-align: center;
+  padding: 4%;
 }
-.logoPos img { display: block; }
-.posTop { left: 50%; top: 6px; transform: translateX(-50%); }
-.posTop img { width: 118px; height: auto; }
-.posTopLabel { margin-top: 6px; }
-.posTopLabel strong { font-family: Georgia, serif; font-size: 1.25rem; font-weight: 600; color:#0F2F4D; letter-spacing: -0.02em; display: block; line-height: 1; }
-.posTopLabel span { font-family: var(--font-code-mono), monospace; font-size: 0.56rem; letter-spacing: 0.18em; color:#0F2F4D; font-weight: 700; }
-
-.posLeft { left: 2%; bottom: 12px; }
-.posLeft img { width: 132px; }
-.posRight { right: 2%; bottom: 12px; }
-.posRight img { width: 160px; }
-
+.diagramEyebrow {
+  font-family: var(--font-code-mono), monospace;
+  font-size: 0.65rem;
+  font-size: clamp(0.6rem, 1.75cqi, 0.7rem);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #8A1E33;
+}
+.diagramRule {
+  width: 18%;
+  border-top: 1px solid #A87B22;
+  margin: 4% 0 5%;
+}
+.diagramStatement {
+  margin: 0;
+  color: #0F2F4D;
+  font: 500 1rem/1.13 Georgia, serif;
+  font-size: clamp(1rem, 4.5cqi, 1.8rem);
+  letter-spacing: -0.035em;
+}
+.diagramStatement em {
+  display: block;
+  color: #8A1E33;
+  font-weight: 500;
+}
 .diagramCaption {
-  position: absolute;
-  left: 50%;
-  top: 54%;
-  transform: translateX(-50%);
-  width: 210px;
+  max-width: 42ch;
   text-align: center;
-  font-size: 0.66rem;
+  margin: 0.65rem 0 0;
+}
+.diagramHeading {
+  font: 500 1.25rem/1.25 Georgia, serif;
+  font-size: clamp(1.25rem, 4cqi, 1.7rem);
+  color: #0F2F4D;
+  margin: 0 0 0.55rem;
+}
+.diagramSupport {
+  font-size: 0.8rem;
   line-height: 1.55;
   color: #5A6576;
+  margin: 0;
 }
 
 /* ── Triptych ── */
@@ -160,16 +200,7 @@
   text-transform: uppercase;
   color: rgba(255,255,255,0.92);
 }
-.panelIcon {
-  position: absolute;
-  right: 1.6rem;
-  top: 1.9rem;
-  opacity: 0.22;
-  width: 64px;
-  height: 64px;
-  color: #E6EAF1;
-}
-.panelIconGarnet { color: rgba(255,255,255,0.22); }
+.panelIndex { font-variant-numeric: tabular-nums; }
 
 /* ── Products + Insights strip ── */
 .productsStrip {
@@ -296,8 +327,6 @@
 @media (max-width: 900px){
   .heroGrid{ grid-template-columns: 1fr; gap: 1.8rem;}
   .hero{ padding: 2rem 0 2.25rem; }
-  .diagramWrap{ min-height: 260px; }
-  .diagramInner{ height: 260px; }
   .triptych{ grid-template-columns: 1fr; }
   .panel + .panel{ border-left: none; border-top: 1px solid rgba(255,255,255,0.14); }
   .stripGrid{ grid-template-columns: 1fr; gap: 1.5rem;}
@@ -310,9 +339,10 @@
   .cardsGrid{ grid-template-columns: 1fr; }
   .productCard{ min-height: auto; }
   .panel{ min-height: 190px; padding: 1.7rem 1.25rem 1.5rem; }
-  .diagramInner{ height: 240px; }
-  .posTop img{ width: 100px; }
-  .posLeft img{ width: 104px; }
-  .posRight img{ width: 128px; }
-  .diagramCaption{ width: 170px; font-size: 0.61rem; top: 56%; }
+}
+
+@media (max-width: 480px) {
+  .diagramPurpose { width: 54%; padding: 3%; }
+  .diagramStatement { font-size: clamp(1rem, 5cqi, 1.4rem); }
+  .diagramCaption { margin-top: 0.3rem; }
 }
