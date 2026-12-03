@@ -110,11 +110,11 @@ export default function HomePage() {
                       <span className={styles.diagramDetail}>Advisory &amp; services</span>
                     </li>
                   </ul>
-                  <figcaption className={styles.diagramCaption}>
-                    Research creates new possibilities. Experience turns them into impact. Together, we build what
-                    matters.
-                  </figcaption>
                 </div>
+                <figcaption className={styles.diagramCaption}>
+                  Research creates new possibilities. Experience turns them into impact. Together, we build what
+                  matters.
+                </figcaption>
               </figure>
             </div>
           </div>
