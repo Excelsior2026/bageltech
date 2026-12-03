@@ -105,6 +105,14 @@ Raw-header inspection confirmed a single `Location` header for the tested 308 re
 
 After PR #15 was reviewed and before merge, the owner authorized correcting D-1. Both `www.bageltech.net` and `bageltech.net` were re-aliased to `dpl_3tWEx7iXM76N1yrVicvznAqTdyqU` (reviewed head `6c2df56734c638180525e344e9264102b7307677`). Anonymous public checks then passed **29/29** on `www.bageltech.net`: deployment marker, restored design signatures, registry products, absolute/OG titles, canonicals, sitemap/robots, article and noindex legal routes, and legacy 308 redirects. The apex domain redirects to `www` and serves the same build. See `BASELINE_AUDIT.md` §3 for the route table. PR #15 was merged after this verification as `0373fd8b0875db9d5f41102a0ec91c05793c865d`.
 
+### PR #21 deployment verification (2026-11-22)
+
+The owner then authorized "merge and deployment" on 2026-11-22, scoped to the typography-only PR #21. Its final head `b218a62518c816b73d3dcbb000a8880c589c6ee9` was reviewed by GPT-5.6 Terra (`gpt-5.6-terra`, Codex CLI 0.167.2), verdict `APPROVE`, review `6014522766`, and was merged as `fec7bce1a6dc43d8b3c6770e47eec2e2049013a6`. Local verification on the merge commit passed `npm test` 44/44, `npm run lint` with 0 errors and 1 pre-existing warning, `npx tsc --noEmit`, `npm run build` and `git diff --check`. PR checks passed, including Vercel deployment `GJhkAzVtCH9x9pn5jYvVYn5PdH56` for the reviewed head.
+
+A READY production-target Vercel deployment built from the merge commit was identified as `dpl_6MT5bH4YVKB1xcF6kYpiaJCDBBcx` (project `prj_5XHbukySyRJjD93sfS9uA6Mz7OC7`; source `fec7bce1a6dc43d8b3c6770e47eec2e2049013a6`). With the stated deployment authorization and no DNS change, `www.bageltech.net` and `bageltech.net` were re-aliased to that deployment; the apex alias retained its 308 redirect to `www`. Vercel alias metadata confirmed both hosts point to `dpl_6MT5bH4YVKB1xcF6kYpiaJCDBBcx`.
+
+Anonymous public verification then passed **31/31 checks on each host**: deployment marker `dpl_6MT5bH4YVKB1xcF6kYpiaJCDBBcx`, restored design signatures, registry products, absolute title and canonical, sitemap/robots, article canonical plus the `.insightsArticle` HTML hook and scoped CSS, `noindex` legal placeholder, and the legacy `/repository → /insights` 308 after apex canonicalization. The two added checks cover the PR #21 typography hooks only; article text and the markdown renderer are unchanged.
+
 ---
 
 ## 3. What the new tests lock down
@@ -133,7 +141,7 @@ After PR #15 was reviewed and before merge, the owner authorized correcting D-1.
 - No browser-level/keyboard or axe/WCAG 2.2 AA audit yet (Slice E).
 - No before/after screenshots were captured; no browser automation is configured in the repository (Slice E).
 - No Lighthouse lab or field performance data yet (Slice E).
-- No dedicated commit-specific post-deploy marker is implemented. Public verification used the observed Vercel deployment marker and the deployment's `gitSource.sha`; a purpose-built release marker remains outstanding.
+- No dedicated commit-specific post-deploy marker is implemented. Public verification used the observed Vercel deployment marker (`dpl_6MT5bH4YVKB1xcF6kYpiaJCDBBcx`) and the deployment's source SHA; a purpose-built release marker remains outstanding.
 - The previous head `9a09c68f884dba4dd4f0b7ab8ff14a58435b8a06` was reviewed by DeepSeek V4.1 Flash Free (review `6010897735`). The final head `6c2df56734c638180525e344e9264102b7307677` was then reviewed by GPT-6.1 Sol (`gpt-6.1-sol`, Codex CLI 0.167.2) with verdict `APPROVE_WITH_COMMENTS` (review `6012578547`). PR #15 was merged as `0373fd8b0875db9d5f41102a0ec91c05793c865d` after all checks passed. The reviewer could not reproduce `npm run build` inside its sandbox (`EPERM` on `.next/trace`); the coordinator's build succeeded.
 
-These gaps are tracked in `REMAINING_RISKS.md` and are why a **new durable production promotion or release announcement** remains blocked. PR #15 and the owner-authorized alias correction are complete and publicly verified.
+These gaps are tracked in `REMAINING_RISKS.md` and are why a **new durable production promotion or release announcement** remains blocked. PR #15, PR #21 and the owner-authorized alias corrections are complete and publicly verified.
