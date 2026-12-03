@@ -87,33 +87,35 @@ export default function HomePage() {
                 </p>
               </div>
 
-              <figure className={styles.diagramWrap} aria-label="BagelTech and its three complementary workstreams">
+              <figure className={styles.diagramWrap}>
                 <div className={styles.diagramInner}>
-                  <div className={styles.diagramParent}>
-                    <span className={styles.diagramEyebrow}>The company</span>
-                    <strong>BagelTech</strong>
+                  <svg className={styles.orbitArt} viewBox="0 0 540 340" aria-hidden="true" focusable="false">
+                    <g fill="none" strokeWidth="1.35">
+                      <ellipse cx="270" cy="170" rx="244" ry="116" transform="rotate(12 270 170)" stroke="#0F2F4D" opacity=".78" />
+                      <ellipse cx="270" cy="170" rx="238" ry="116" transform="rotate(-23 270 170)" stroke="#8A1E33" opacity=".74" />
+                      <ellipse cx="270" cy="170" rx="231" ry="120" transform="rotate(-7 270 170)" stroke="#A87B22" opacity=".72" />
+                    </g>
+                    <g fill="#0F2F4D" transform="rotate(12 270 170)">
+                      <circle cx="270" cy="54" r="4" />
+                    </g>
+                    <g fill="#8A1E33" transform="rotate(-23 270 170)">
+                      <circle cx="508" cy="170" r="4" />
+                    </g>
+                    <g fill="#A87B22" transform="rotate(-7 270 170)">
+                      <circle cx="270" cy="290" r="4" />
+                    </g>
+                  </svg>
+                  <div className={styles.diagramPurpose}>
+                    <span className={styles.diagramEyebrow}>Shared purpose</span>
+                    <span className={styles.diagramRule} aria-hidden="true" />
+                    <p className={styles.diagramStatement}>Turning understanding into <em>capability.</em></p>
                   </div>
-                  <ul className={styles.diagramBranches}>
-                    <li className={styles.diagramNode}>
-                      <span className={styles.diagramEyebrow}>01 / Build</span>
-                      <strong>Products</strong>
-                      <span className={styles.diagramDetail}>Intelligent systems</span>
-                    </li>
-                    <li className={styles.diagramNode}>
-                      <span className={styles.diagramEyebrow}>02 / Explore</span>
-                      <strong>BDB Labs</strong>
-                      <span className={styles.diagramDetail}>Research &amp; development</span>
-                    </li>
-                    <li className={styles.diagramNode}>
-                      <span className={styles.diagramEyebrow}>03 / Deliver</span>
-                      <strong>Bagelle Parris Vargas</strong>
-                      <span className={styles.diagramDetail}>Advisory &amp; services</span>
-                    </li>
-                  </ul>
                 </div>
                 <figcaption className={styles.diagramCaption}>
-                  Research creates new possibilities. Experience turns them into impact. Together, we build what
-                  matters.
+                  <p className={styles.diagramHeading}>Intelligence in motion.</p>
+                  <p className={styles.diagramSupport}>
+                    Research informs what we build. What we build informs what we learn. Experience shapes what comes next.
+                  </p>
                 </figcaption>
               </figure>
             </div>

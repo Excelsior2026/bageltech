@@ -246,19 +246,19 @@ test("implements the shared brand family system", () => {
     assert.match(tokens, new RegExp(value), `brand token ${value} should be exported`);
   });
 
-  // The homepage now uses a text-led diagram instead of overlapping brand
-  // images; the shared asset inventory and header lockup remain required.
+  // The hero expresses shared purpose rather than duplicating the workstream panels.
   const homepage = read("src/app/page.tsx");
-  assert.match(homepage, /<figure className=\{styles\.diagramWrap\}/);
-  assert.match(homepage, /<ul className=\{styles\.diagramBranches\}/);
-  assert.equal((homepage.match(/className=\{styles\.diagramNode\}/g) || []).length, 3);
-  for (const label of ["Products", "BDB Labs", "Bagelle Parris Vargas"]) {
-    assert.ok(homepage.includes(`<strong>${label}</strong>`), `diagram should name ${label}`);
-  }
-  assert.match(homepage, /<figcaption className=\{styles\.diagramCaption\}/);
+  const figure = homepage.slice(homepage.indexOf("<figure className={styles.diagramWrap}"), homepage.indexOf("</figure>"));
+  assert.match(figure, /Shared purpose/);
+  assert.match(figure, /Turning understanding into <em>capability\.<\/em>/);
+  assert.match(figure, /Intelligence in motion\./);
+  assert.match(figure, /Research informs what we build/);
+  assert.equal((figure.match(/<ellipse /g) || []).length, 3);
+  assert.match(figure, /aria-hidden="true" focusable="false"/);
+  assert.doesNotMatch(figure, /markerEnd|markerStart|<marker|<img|BDB Labs|Bagelle Parris Vargas/);
   assert.doesNotMatch(homepage, /styles\.panelIcon|styles\.logoPos/);
   const homeCss = read("src/app/home.module.css");
-  assert.match(homeCss, /grid-template-columns:\s*repeat\(3, minmax\(0, 1fr\)\)/);
+  assert.match(homeCss, /aspect-ratio:\s*540 \/ 340/);
   assert.match(homeCss, /@media \(max-width: 480px\)/);
 
   const header = read("src/components/Header.tsx");
