@@ -96,13 +96,13 @@ export default function HomePage() {
                       <ellipse cx="270" cy="170" rx="231" ry="120" transform="rotate(-7 270 170)" stroke="#A87B22" opacity=".72" />
                     </g>
                     <g fill="#0F2F4D" transform="rotate(12 270 170)">
-                      <circle cx="270" cy="54" r="4" />
+                      <circle cx="97.466" cy="87.976" r="4" />
                     </g>
                     <g fill="#8A1E33" transform="rotate(-23 270 170)">
                       <circle cx="508" cy="170" r="4" />
                     </g>
                     <g fill="#A87B22" transform="rotate(-7 270 170)">
-                      <circle cx="270" cy="290" r="4" />
+                      <circle cx="459.224" cy="238.829" r="4" />
                     </g>
                   </svg>
                   <div className={styles.diagramPurpose}>

@@ -248,12 +248,24 @@ test("implements the shared brand family system", () => {
 
   // The hero expresses shared purpose rather than duplicating the workstream panels.
   const homepage = read("src/app/page.tsx");
-  const figure = homepage.slice(homepage.indexOf("<figure className={styles.diagramWrap}"), homepage.indexOf("</figure>"));
+  const figureStart = homepage.indexOf("<figure className={styles.diagramWrap}");
+  const figureEnd = homepage.indexOf("</figure>", figureStart);
+  assert.ok(figureStart >= 0 && figureEnd > figureStart, "homepage must contain a complete purpose figure");
+  const figure = homepage.slice(figureStart, figureEnd);
   assert.match(figure, /Shared purpose/);
-  assert.match(figure, /Turning understanding into <em>capability\.<\/em>/);
+  assert.match(figure, /Turning\s+understanding\s+into\s+<em>capability\.<\/em>/);
   assert.match(figure, /Intelligence in motion\./);
   assert.match(figure, /Research informs what we build/);
   assert.equal((figure.match(/<ellipse /g) || []).length, 3);
+  // Circle centers share their ellipse's rotation around the purpose disc.
+  // With matching viewBox/CSS aspect ratios, even the 54% mobile disc
+  // has radius 145.8 viewBox units. Every full dot must remain outside it.
+  const nodes = [...figure.matchAll(/<circle cx="([\d.]+)" cy="([\d.]+)" r="([\d.]+)"\s*\/>/g)];
+  assert.equal(nodes.length, 3, "three orbit nodes must be present");
+  for (const [, cx, cy, radius] of nodes) {
+    assert.ok(Math.hypot(Number(cx) - 270, Number(cy) - 170) - Number(radius) > 145.8,
+      "orbit nodes must not be hidden by the mobile purpose disc");
+  }
   assert.match(figure, /aria-hidden="true" focusable="false"/);
   assert.doesNotMatch(figure, /markerEnd|markerStart|<marker|<img|BDB Labs|Bagelle Parris Vargas/);
   assert.doesNotMatch(homepage, /styles\.panelIcon|styles\.logoPos/);
