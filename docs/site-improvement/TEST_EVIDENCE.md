@@ -113,6 +113,12 @@ A READY production-target Vercel deployment built from the merge commit was iden
 
 Anonymous public verification then passed **31/31 checks on each host**: deployment marker `dpl_6MT5bH4YVKB1xcF6kYpiaJCDBBcx`, restored design signatures, registry products, absolute title and canonical, sitemap/robots, article canonical plus the `.insightsArticle` HTML hook and scoped CSS, `noindex` legal placeholder, and the legacy `/repository → /insights` 308 after apex canonicalization. The two added checks cover the PR #21 typography hooks only; article text and the markdown renderer are unchanged.
 
+### Durable production deployment verification (2026-12-03)
+
+The owner authorized production deployment of current main. `main` `b667e3a422e5d98130506304579a49e4f10840b6` was built as READY production-target `dpl_45AyKfRZMUYDezi1viyAE7NeMiop`, and both public hosts were aliased to it without DNS change. GitHub CI on the commit passed tests, lint, typecheck, production build and production dependency audit.
+
+Targeted anonymous production smoke checks passed **17/17**: homepage 200 and marker, `heroCopy`/`diagramWrap`/`triptych`/`productsStrip`/`cardsGrid`, absolute title, article 200/canonical/`insightsArticle`, sitemap 200, robots 200, privacy 200/noindex, `/repository` 308 and apex canonicalization. This is an owner-authorized operational deployment, not a public release announcement.
+
 ---
 
 ## 3. What the new tests lock down

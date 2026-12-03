@@ -132,6 +132,19 @@ After the owner authorized "merge and deployment" on 2026-11-22, PR #21 was merg
 
 **Result: 31/31 checks passed on each host.** Vercel alias metadata and anonymous public HTTP responses agree on the current deployment ID. This remains a production-target deployment, not a separately approved durable promotion or public release.
 
+### Durable production deployment update (2026-12-03)
+
+The owner authorized production deployment of current main. `main` `b667e3a422e5d98130506304579a49e4f10840b6` was deployed as READY production-target `dpl_45AyKfRZMUYDezi1viyAE7NeMiop`, and both public hosts were aliased to it. The prior `dpl_6MT5bH4YVKB1xcF6kYpiaJCDBBcx` build is the previous known-good target; no DNS was changed.
+
+| Host / path | Result | Note |
+| --- | --- | --- |
+| `https://www.bageltech.net/` | 200 | Marker `dpl_45AyKfRZMUYDezi1viyAE7NeMiop`; deployed design signatures and product registry intact. |
+| `https://bageltech.net/` | 308 → 200 | Apex canonicalizes to `www`, which serves the same deployment. |
+| `/insights/confidence-is-not-governance` | 200 | Canonical URL and `insightsArticle` layout retained. |
+| `/sitemap.xml`, `/robots.txt`, `/privacy`, `/repository` | 200 / 200 / 200 / 308 | Sitemap, robots, noindex legal placeholder and legacy redirect behavior retained. |
+
+**Result: 17/17 targeted production smoke checks passed** (homepage marker/design/title, article canonical/layout, sitemap, robots, legal noindex, legacy redirect and apex canonicalization). This is an owner-authorized operational production deployment, not a public release announcement or claim of commercial readiness.
+
 ---
 
 ## 4. Baseline quality results (local, clean `main`)
