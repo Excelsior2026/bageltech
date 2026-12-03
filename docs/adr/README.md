@@ -42,4 +42,4 @@ For retrospective records, label them **Retrospective**, use the date the record
 ## Existing ADR records
 
 - [`ADR-001-deployment-traceability.md`](ADR-001-deployment-traceability.md) — status is recorded in the ADR.
-- [`ADR-002-engineering-governance-model-review.md`](ADR-002-engineering-governance-model-review.md) — Proposed governance model; not human-approved.
+- [`ADR-002-engineering-governance-model-review.md`](ADR-002-engineering-governance-model-review.md) — Approved governance model; owner-approved 2026-12-03.

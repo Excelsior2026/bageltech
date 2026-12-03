@@ -1,8 +1,8 @@
 # ADR-002: Engineering Governance, Architectural Decision Records and Independent Model Review
 
 **Date:** 2026-12-03
-**Status:** Proposed
-**Decision owner / approver:** Repository owner (human); no human approval is claimed
+**Status:** Approved
+**Decision owner / approver:** Repository owner (human); approved on 2026-12-03
 **Authors / reviewers:** Drafted by Iceman Free (`iceman-free`; exact build version unavailable), co-authored/remediated by Big Pickle (`big-pickle`; exact build version unavailable), OpenCode. Independent reviews are recorded in PR #22, not asserted here.
 **Related:** [ADR-001](ADR-001-deployment-traceability.md), [ADR index](README.md), [ADR template](ADR-TEMPLATE.md), [AI_ATTRIBUTION.md](../../AI_ATTRIBUTION.md), PR #22
 **Supersedes / superseded by:** None; if approved, it supersedes informal undocumented governance practice, not ADR-001.
@@ -21,6 +21,7 @@
 | --- | --- | --- | --- |
 | 2026-12-03 | Remediation draft created as ADR-002 | Iceman Free (`iceman-free`, OpenCode) — Documentation Steward role, draft only | This document is a remediation draft. It records the proposed governance model and preserves known provenance gaps. It does not claim human approval, merge approval, or policy ratification. |
 | 2026-12-03 | Clarified delegated owner-review limits and underlying-model independence; linked index/template | Big Pickle (`big-pickle`, OpenCode) — orchestrator | Aligns the ADR with the remediated `AGENTS.md` governance instructions and `AI_ATTRIBUTION.md`. |
+| 2026-12-03 | Human owner approved ADR-002 | Repository owner (human) | Owner directive in the orchestrator session: approve ADR 2, deploy the site to production, and commit the mode changes. Big Pickle recorded the approval; no policy text was changed as part of the approval. |
 
 ---
 
@@ -30,7 +31,7 @@ This repository already contains [ADR-001](ADR-001-deployment-traceability.md), 
 
 The draft governance change motivating this ADR introduces an ADR index/template and three named governance roles: **Documentation Steward**, **Owner Review and Approval Delegate**, and **Principal Systems Architect**. Additional operational roles — **Orchestrator** and **Implementation Agent** — participate in execution but do not receive delegated approval authority.
 
-This ADR is **Proposed**. It is a draft governance artifact prepared for human review. It must not be treated as approved policy, accepted repository governance, or evidence of owner sign-off until a human repository owner explicitly approves it and records that approval through the repository's normal decision process.
+This ADR is **Approved**. The repository owner explicitly approved it on 2026-12-03. It is accepted repository governance and establishes the human authority, delegated review, attribution, evidence, and exception rules described below. Future substantive changes require a new ADR or an ADR update with fresh independent review and, where reserved authority is affected, renewed human approval.
 
 ## Constraints and decision drivers
 
@@ -370,7 +371,7 @@ Retrospective ADR requirements:
 
 | Action | Owner | Due / trigger | Status |
 |---|---|---|---|
-| Human owner approves, amends, or rejects this ADR | Repository owner | Before treating governance as accepted | Open |
+| Human owner approves, amends, or rejects this ADR | Repository owner | Before treating governance as accepted | Complete — approved 2026-12-03 |
 | Complete fresh independent owner-review and architect reviews of the final PR #22 head | Independent review agents | After the final substantive head exists | Recorded in PR #22 for the final head |
 | Preserve the original PR #22 mapping and provenance gap | Documentation Steward | Completed with `backup/pr22-f697907-20261203` | Complete |
 | Decide whether enforcement should move from text into CI/CODEOWNERS/branch protection | Repository owner | After human policy review | Open |
@@ -382,14 +383,14 @@ This governance record is implemented by the PR #22 remediation commit recorded 
 This ADR is ready for human review when all of the following are true:
 
 - [ ] The file exists at `docs/adr/ADR-002-engineering-governance-model-review.md` and uses clear Markdown.
-- [ ] Status is explicitly **Proposed**, with no claim of human approval or ratification.
+- [x] Status is explicit and no unapproved policy is claimed; status was **Proposed** during review and is **Approved** after the owner's 2026-12-03 approval.
 - [ ] The document covers context, constraints, evidence, problems, alternatives including doing nothing, selected approach, all required role responsibilities, independent model review, evidence retention/attribution, definitions, exceptions, retrospective ADRs, consequences/costs, risks, follow-up actions, validation criteria, and reconsideration/supersession.
 - [ ] The record follows the repository ADR template's required fields and section coverage or records a deliberate deviation.
 - [ ] The PR #22 provenance gap is stated exactly as an evidence gap: branch head `f697907af068daa5da13994dc9a260d8828a8499` had no AI commit trailers; provenance of those three original commits remains an evidence gap unless later records establish it; no original authorship is fabricated.
 - [ ] The change-history table includes this remediation draft record.
 - [ ] AI attribution is present and does not invent an unavailable exact model version.
 - [ ] Cross-model review for this AI-drafted artifact is recorded before merge, if the artifact is included in an AI-drafted PR.
-- [ ] A human repository owner explicitly accepts, modifies, or rejects this ADR; until then, it remains Proposed.
+- [x] A human repository owner explicitly accepted this ADR on 2026-12-03.
 
 ## Reconsideration and supersession
 
@@ -420,4 +421,4 @@ This record uses the repository template's required substance. It records these 
 
 ---
 
-*End of ADR-002 draft. Proposed only; no human approval is claimed.*
+*End of ADR-002. Approved by the repository owner on 2026-12-03.*
