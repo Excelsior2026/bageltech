@@ -246,16 +246,20 @@ test("implements the shared brand family system", () => {
     assert.match(tokens, new RegExp(value), `brand token ${value} should be exported`);
   });
 
-  // The live design uses the shared brand SVG assets directly; BrandMark
-  // remains available for the rest of the site.
+  // The homepage now uses a text-led diagram instead of overlapping brand
+  // images; the shared asset inventory and header lockup remain required.
   const homepage = read("src/app/page.tsx");
-  for (const asset of [
-    "/brand/bageltech/icon.svg",
-    "/brand/bdb-labs/icon.svg",
-    "/brand/bpv/icon.svg",
-  ]) {
-    assert.ok(homepage.includes(asset), `homepage should use the shared ${asset} asset`);
+  assert.match(homepage, /<figure className=\{styles\.diagramWrap\}/);
+  assert.match(homepage, /<ul className=\{styles\.diagramBranches\}/);
+  assert.equal((homepage.match(/className=\{styles\.diagramNode\}/g) || []).length, 3);
+  for (const label of ["Products", "BDB Labs", "Bagelle Parris Vargas"]) {
+    assert.ok(homepage.includes(`<strong>${label}</strong>`), `diagram should name ${label}`);
   }
+  assert.match(homepage, /<figcaption className=\{styles\.diagramCaption\}/);
+  assert.doesNotMatch(homepage, /styles\.panelIcon|styles\.logoPos/);
+  const homeCss = read("src/app/home.module.css");
+  assert.match(homeCss, /grid-template-columns:\s*repeat\(3, minmax\(0, 1fr\)\)/);
+  assert.match(homeCss, /@media \(max-width: 480px\)/);
 
   const header = read("src/components/Header.tsx");
   assert.match(

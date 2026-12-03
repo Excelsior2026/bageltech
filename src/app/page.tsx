@@ -1,4 +1,3 @@
-/* eslint-disable @next/next/no-img-element -- Decorative static brand SVGs preserve the deployed design exactly. */
 import type { Metadata } from "next";
 import MarketingLayout from "@/components/MarketingLayout";
 import SmartLink from "@/components/SmartLink";
@@ -88,39 +87,35 @@ export default function HomePage() {
                 </p>
               </div>
 
-              <div className={styles.diagramWrap} aria-hidden="true">
+              <figure className={styles.diagramWrap} aria-label="BagelTech and its three complementary workstreams">
                 <div className={styles.diagramInner}>
-                  {/* Arcs */}
-                  <svg className={styles.diagramSvg} viewBox="0 0 560 260" preserveAspectRatio="none">
-                    <path d="M 92 136 A 210 210 0 0 1 468 136" fill="none" stroke="#C9C2B5" strokeWidth="1.2" />
-                    <circle cx="92" cy="136" r="3.5" fill="#C9C2B5" />
-                    <circle cx="468" cy="136" r="3.5" fill="#C9C2B5" />
-                    <path d="M 148 172 A 190 85 0 0 0 412 172" fill="none" stroke="#C9C2B5" strokeWidth="1" />
-                    <circle cx="280" cy="142" r="3" fill="#FFFEF7" stroke="#C9C2B5" strokeWidth="1.2" />
-                  </svg>
-
-                  <div className={`${styles.logoPos} ${styles.posTop}`}>
-                    <img src="/brand/bageltech/icon.svg" alt="" width={118} height={118} />
-                    <div className={styles.posTopLabel}>
-                      <strong>BagelTech</strong>
-                      <span>THE COMPANY</span>
-                    </div>
+                  <div className={styles.diagramParent}>
+                    <span className={styles.diagramEyebrow}>The company</span>
+                    <strong>BagelTech</strong>
                   </div>
-
-                  <div className={`${styles.logoPos} ${styles.posLeft}`}>
-                    <img src="/brand/bdb-labs/icon.svg" alt="" width={132} height={132} />
-                  </div>
-
-                  <div className={`${styles.logoPos} ${styles.posRight}`}>
-                    <img src="/brand/bpv/icon.svg" alt="" width={160} height={160} />
-                  </div>
-
-                  <p className={styles.diagramCaption}>
+                  <ul className={styles.diagramBranches}>
+                    <li className={styles.diagramNode}>
+                      <span className={styles.diagramEyebrow}>01 / Build</span>
+                      <strong>Products</strong>
+                      <span className={styles.diagramDetail}>Intelligent systems</span>
+                    </li>
+                    <li className={styles.diagramNode}>
+                      <span className={styles.diagramEyebrow}>02 / Explore</span>
+                      <strong>BDB Labs</strong>
+                      <span className={styles.diagramDetail}>Research &amp; development</span>
+                    </li>
+                    <li className={styles.diagramNode}>
+                      <span className={styles.diagramEyebrow}>03 / Deliver</span>
+                      <strong>Bagelle Parris Vargas</strong>
+                      <span className={styles.diagramDetail}>Advisory &amp; services</span>
+                    </li>
+                  </ul>
+                  <figcaption className={styles.diagramCaption}>
                     Research creates new possibilities. Experience turns them into impact. Together, we build what
                     matters.
-                  </p>
+                  </figcaption>
                 </div>
-              </div>
+              </figure>
             </div>
           </div>
         </section>
@@ -128,29 +123,17 @@ export default function HomePage() {
         {/* ——— TRIPTYCH ——— */}
         <section className={styles.triptych} aria-label="Three pillars">
           <SmartLink href="/products" className={`${styles.panel} ${styles.panelNavy}`}>
-            <p className={styles.kicker}>Build</p>
+            <p className={styles.kicker}><span className={styles.panelIndex} aria-hidden="true">01 / </span>Build</p>
             <h2 className={styles.panelTitle}>Products</h2>
             <div className={styles.panelRule} />
             <p className={styles.panelText}>
               Software solutions designed to solve real operational problems and improve how work gets done.
             </p>
             <span className={styles.panelCta}>EXPLORE PRODUCTS →</span>
-            <svg
-              className={styles.panelIcon}
-              viewBox="0 0 64 64"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.4"
-              aria-hidden="true"
-            >
-              <path d="M32 10 L54 20 L32 30 L10 20 Z" />
-              <path d="M10 20 V40 L32 50 L54 40 V20" />
-              <path d="M32 30 V50" />
-            </svg>
           </SmartLink>
 
           <SmartLink href="/bdb-labs/research" className={`${styles.panel} ${styles.panelNavy}`}>
-            <p className={styles.kicker}>Explore</p>
+            <p className={styles.kicker}><span className={styles.panelIndex} aria-hidden="true">02 / </span>Explore</p>
             <h2 className={styles.panelTitle}>BDB Labs</h2>
             <div className={styles.panelRule} />
             <p className={styles.panelText}>
@@ -158,23 +141,10 @@ export default function HomePage() {
               research and development.
             </p>
             <span className={styles.panelCta}>EXPLORE RESEARCH →</span>
-            <svg
-              className={styles.panelIcon}
-              viewBox="0 0 64 64"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.2"
-              aria-hidden="true"
-            >
-              <circle cx="32" cy="32" r="22" />
-              <circle cx="32" cy="32" r="14" />
-              <circle cx="32" cy="32" r="6" />
-              <path d="M32 4 V60 M4 32 H60" />
-            </svg>
           </SmartLink>
 
           <SmartLink href="/bpv/advisory" className={`${styles.panel} ${styles.panelGarnet}`}>
-            <p className={styles.kicker}>Deliver</p>
+            <p className={styles.kicker}><span className={styles.panelIndex} aria-hidden="true">03 / </span>Deliver</p>
             <h2 className={styles.panelTitle}>Bagelle Parris Vargas</h2>
             <div className={styles.panelRule} />
             <p className={styles.panelText}>
@@ -182,19 +152,6 @@ export default function HomePage() {
               responsibly, and achieve results.
             </p>
             <span className={styles.panelCta}>EXPLORE SERVICES →</span>
-            <svg
-              className={`${styles.panelIcon} ${styles.panelIconGarnet}`}
-              viewBox="0 0 64 64"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.3"
-              aria-hidden="true"
-            >
-              <circle cx="32" cy="18" r="8" />
-              <circle cx="16" cy="40" r="7" />
-              <circle cx="48" cy="40" r="7" />
-              <path d="M12 56 C12 44 20 38 32 38 C44 38 52 44 52 56" />
-            </svg>
           </SmartLink>
         </section>
 
