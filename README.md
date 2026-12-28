@@ -1,8 +1,8 @@
 # bageltech
 
-Source code for **[www.bageltech.net](https://www.bageltech.net)**, the public website of BagelTech and its two divisions:
+Source code for **[www.bageltech.net](https://www.bageltech.net)**, the public website of BagelTech (the parent company) and its two divisions, BDB Labs and Bagelle Parris Vargas. The site presents them as three workstreams:
 
-| Division | Role on the site | Main route |
+| Workstream | Role on the site | Main route |
 | --- | --- | --- |
 | **BagelTech** | Products, pilots and platform work | `/products` |
 | **BDB Labs** | Research, publications, frameworks and prototypes | `/bdb-labs/research` |
@@ -83,7 +83,7 @@ Copy `.env.example` to `.env.local` and fill in only what you need. Never commit
 | `CUSTOM_SITE_AI_RATE_LIMIT_SECRET` | `/api/custom-site-blueprints` | At least 32 characters; used to derive the privacy-safe rate-limit key. |
 | `AI_GATEWAY_API_KEY` | `/api/custom-site-blueprints` | Optional on Vercel when project OIDC authentication is enabled. |
 
-AI blueprint generation runs only when every AI setting above is present and valid. Otherwise the endpoint returns a deterministic guided blueprint (`generator: "guided-fallback"`).
+AI blueprint generation runs only when `CUSTOM_SITE_AI_ENABLED` is `true`, `CUSTOM_SITE_AI_MODEL` is a valid model id, `CUSTOM_SITE_AI_RATE_LIMIT_SECRET` is at least 32 characters, and AI Gateway authentication is available (`AI_GATEWAY_API_KEY`, or `VERCEL_OIDC_TOKEN` on Vercel). Otherwise the endpoint returns a deterministic guided blueprint (`generator: "guided-fallback"`).
 
 ## Where things live
 
@@ -108,7 +108,7 @@ docs/              ADRs, design notes and dated site-improvement records
 Content rules that the tests enforce:
 
 - `src/content/site.ts` → `PRODUCTS` is the only place where a product's public name, maturity and limitations are defined. Maturity uses a fixed vocabulary (`research`, `prototype`, `active-development`, `pilot`, `limited-availability`, `commercially-available`).
-- Each published article's slug comes from its frontmatter in `content/articles/`. Articles with `status: draft` are not published.
+- Each published article's canonical slug is the `slug` field in its frontmatter in `content/articles/`, or is derived from the filename when that field is absent. Older filename-based URLs redirect to the canonical one. Articles with `status: draft` are not published.
 - Publications (`src/content/publications.ts`) are kept separate from the writing archive.
 
 ## Routes
@@ -158,7 +158,7 @@ The dashboard pages call the external API (`/health`, `/telegram/reviews`, `/tel
 GitHub Actions:
 
 - **BagelTech Site Quality and Security** (`.github/workflows/site-quality.yml`), on every pull request and every push to `main`: `npm ci`, tests, lint, typecheck, build, and `npm audit --omit=dev --audit-level=high`.
-- **AI Attribution Policy** (`.github/workflows/ai-attribution-policy.yml`), on pull requests: checks the AI Participation fields in the PR body (see below).
+- **AI Attribution Policy** (`.github/workflows/ai-attribution-policy.yml`), on pull requests: checks the AI Participation fields in the PR body (see [Governance, attribution and merging](#governance-attribution-and-merging)).
 
 ## Deployment
 

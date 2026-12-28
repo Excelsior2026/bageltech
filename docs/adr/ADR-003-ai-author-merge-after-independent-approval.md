@@ -38,7 +38,7 @@ The owner then asked for the rule to be added to every repository. The directive
    - no material commit was pushed after the reviewed commit.
 2. Any blocking finding stops the merge. The author fixes it or explains it, pushes, and obtains a fresh review of the new head.
 3. Before merging, the author states in the PR that a merge to `main` creates a production deployment. The owner's directive is the human approval for that automatic deployment. It does not cover manual promotions, rollbacks, domain alias or DNS changes, or Vercel project-setting changes; those stay reserved under ADR-001 and ADR-002.
-4. Where `AGENTS.md` asks for separate owner-review and principal-architect reviewers on substantial work, the author obtains both when they are available. If only one distinct reviewer is available, the PR records that limitation; the merge may proceed only when that reviewer approves with no blocking findings.
+4. Where `AGENTS.md` asks for separate owner-review and principal-architect reviewers on substantial work, the author obtains both when they are available. If only one distinct reviewer is available, the PR records that the other review role was not filled and does not claim that review occurred, as `AGENTS.md` requires. The merge may then proceed only when the one reviewer approves the final head with no blocking findings.
 5. Every other decision that ADR-002 reserves remains with the repository owner.
 
 ## Consequences
