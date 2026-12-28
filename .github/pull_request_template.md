@@ -8,3 +8,4 @@ Cross-Model-Review: <!-- completed or not-required -->
 Review-Commit-SHA: <!-- exact reviewed PR head SHA, or N/A -->
 
 <!-- If AI-Drafted: yes, a different model must review the final head SHA before merge. -->
+<!-- Merge rule (docs/adr/ADR-003): the authoring AI may merge after that reviewer approves the final head SHA with no blocking findings. A merge to main deploys production; say so here before merging. -->
