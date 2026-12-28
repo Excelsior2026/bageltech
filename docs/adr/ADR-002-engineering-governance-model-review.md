@@ -22,6 +22,7 @@
 | 2026-12-03 | Remediation draft created as ADR-002 | Iceman Free (`iceman-free`, OpenCode) — Documentation Steward role, draft only | This document is a remediation draft. It records the proposed governance model and preserves known provenance gaps. It does not claim human approval, merge approval, or policy ratification. |
 | 2026-12-03 | Clarified delegated owner-review limits and underlying-model independence; linked index/template | Big Pickle (`big-pickle`, OpenCode) — orchestrator | Aligns the ADR with the remediated `AGENTS.md` governance instructions and `AI_ATTRIBUTION.md`. |
 | 2026-12-03 | Human owner approved ADR-002 | Repository owner (human) | Owner directive in the orchestrator session: approve ADR 2, deploy the site to production, and commit the mode changes. Big Pickle recorded the approval; no policy text was changed as part of the approval. |
+| 2026-12-28 | Merge reservation amended by [ADR-003](ADR-003-ai-author-merge-after-independent-approval.md) | Claude Opus 5.5 (`claude-opus-5-5`, Anthropic, Claude Code) — recorded the owner's 2026-12-28 directive | The authoring AI may merge its own PR after a different-model reviewer approves the final head with no blocking findings. Added a pointer to ADR-003 in the reserved-authority list; no other text of this ADR was changed. |
 
 ---
 
@@ -104,7 +105,7 @@ The repository owner (human) retains final authority and accountability. The fol
 
 - Approving or ratifying this ADR or any subsequent governance policy.
 - Accepting legal, security, privacy, compliance, or production-risk tradeoffs on behalf of the project.
-- Merging, releasing, deploying, promoting, rolling back, or changing production aliases/DNS/settings, except through an explicitly human-approved and human-operated action.
+- Merging, releasing, deploying, promoting, rolling back, or changing production aliases/DNS/settings, except through an explicitly human-approved and human-operated action. *(Amended 2026-12-28: [ADR-003](ADR-003-ai-author-merge-after-independent-approval.md) lets the authoring AI merge its own pull request, and so trigger the automatic production deployment, after a different-model reviewer approves the final head with no blocking findings. The rest of this item is unchanged.)*
 - Granting, expanding, or revoking delegated authority.
 - Overruling a required review, waiving attribution/provenance requirements, or declaring an emergency exception closed.
 - Approving access to secrets, credentials, external accounts, or privileged infrastructure.
